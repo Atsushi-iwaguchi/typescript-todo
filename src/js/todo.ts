@@ -8,6 +8,7 @@ import {
  * todoの型定義
  */
 export type Todo = {
+  id: number;
   name: string;
   person: string;
   deadline: string;
@@ -19,6 +20,7 @@ export type Todo = {
  */
 
 export const getNewTodo = (): Todo => ({
+  id: Date.now(),
   name: getInputElementById("new-todo-name").value,
   person: getInputElementById("new-person").value,
   deadline: getInputElementById("new-deadline").value,
@@ -27,16 +29,27 @@ export const getNewTodo = (): Todo => ({
 /**
  * DOMにTodo一覧を表示する
  */
-export const appendTodoList = (todoList: Todo[]) => {
+export const appendTodoList = (
+  todoList: Todo[],
+  deleteTodo: (id: number) => void,
+) => {
   removeTodoElement();
   todoList.forEach((todo) => {
     const nameTd = createElement("td", todo.name);
     const personTd = createElement("td", todo.person);
     const deadline = createElement("td", todo.deadline);
+
+    // 削除ボタン
+    const deleteButton = createElement("button", "削除");
+    deleteButton.addEventListener("click", () => deleteTodo(todo.id))
+    const deleteButtonTd = createElement("td");
+    deleteButtonTd.appendChild(deleteButton);
+
     const tr = createElement("tr");
     tr.appendChild(nameTd);
     tr.appendChild(personTd);
     tr.appendChild(deadline);
+    tr.appendChild(deleteButtonTd);
     const tBody = getElementById("todo-list");
     tBody.appendChild(tr);
   });
@@ -45,7 +58,7 @@ export const appendTodoList = (todoList: Todo[]) => {
 /**
  * DOMのTodo一覧全てを削除する
  */
-const removeTodoElement = () => {
+export const removeTodoElement = () => {
   const tBody = getElementById("todo-list");
   while (tBody.firstChild) {
     tBody.firstChild.remove();
