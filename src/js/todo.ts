@@ -31,28 +31,34 @@ export const getNewTodo = (): Todo => ({
  */
 export const appendTodoList = (
   todoList: Todo[],
+  _filterWord: string,
   deleteTodo: (id: number) => void,
 ) => {
   removeTodoElement();
-  todoList.forEach((todo) => {
-    const nameTd = createElement("td", todo.name);
-    const personTd = createElement("td", todo.person);
-    const deadline = createElement("td", todo.deadline);
+  todoList
+    .filter(
+      (todo) =>
+        todo.name.includes(_filterWord) || todo.person.includes(_filterWord),
+    )
+    .forEach((todo) => {
+      const nameTd = createElement("td", todo.name);
+      const personTd = createElement("td", todo.person);
+      const deadline = createElement("td", todo.deadline);
 
-    // 削除ボタン
-    const deleteButton = createElement("button", "削除");
-    deleteButton.addEventListener("click", () => deleteTodo(todo.id))
-    const deleteButtonTd = createElement("td");
-    deleteButtonTd.appendChild(deleteButton);
+      // 削除ボタン
+      const deleteButton = createElement("button", "削除");
+      deleteButton.addEventListener("click", () => deleteTodo(todo.id));
+      const deleteButtonTd = createElement("td");
+      deleteButtonTd.appendChild(deleteButton);
 
-    const tr = createElement("tr");
-    tr.appendChild(nameTd);
-    tr.appendChild(personTd);
-    tr.appendChild(deadline);
-    tr.appendChild(deleteButtonTd);
-    const tBody = getElementById("todo-list");
-    tBody.appendChild(tr);
-  });
+      const tr = createElement("tr");
+      tr.appendChild(nameTd);
+      tr.appendChild(personTd);
+      tr.appendChild(deadline);
+      tr.appendChild(deleteButtonTd);
+      const tBody = getElementById("todo-list");
+      tBody.appendChild(tr);
+    });
 };
 
 /**
